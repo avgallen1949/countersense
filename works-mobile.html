@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>countersense discourse</title>
+
+  <link rel="stylesheet" href="./resources/discourse.css">
+  <link rel="icon" type="image/x-icon" href="./resources/favicon.png">
+
+  <meta property="og:image" content="https://www.countersense.world/resources/preview.png">
+  <meta property="og:title" content="countersense">
+  <meta property="og:description" content="countersense embodies a creative practice of counterhegemonic sense-making.">
+</head>
+
+<body>
+
+  <nav id="nav-bar">
+    <a id="title" href="./index.html">countersense</a>
+    <a href="./index.html">introduction</a>
+    <a href="" aria-current="page">works</a>
+    <a href="./discourse.html">discourse</a>
+    <a href="./bibliography.html">bibliography</a>
+  </nav>
+
+  <main>
+    <div class="heading">works</div>
+    <br>
+    <div class="coming-soon">currently only available on larger devices</div>
+    <br><br>
+  </main>
+<img src="./resources/images/Screenshot 2026-12-05 at 12.56.33 AM.png">
+  <video id="background-video" src="./resources/yellow_1.mp4" autoplay loop muted playsinline></video>
+
+  <script>
+    const video = document.getElementById("background-video");
+
+    video.addEventListener("loadedmetadata", () => {
+      const dur = video.duration;
+      if (dur && isFinite(dur)) {
+        video.currentTime = Math.random() * Math.max(0, dur - 5);
+      }
+    });
+  </script>
+
+</body>
+</html>

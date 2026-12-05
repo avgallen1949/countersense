@@ -209,7 +209,7 @@ section,
 /* ---------- tablet ---------- */
 
 @media (max-width: 1000px) {
-  :root { --body-size: 30px; }
+  :root { --body-size: 26px; }
 
   body {
     width: 98%;
@@ -218,11 +218,11 @@ section,
   }
 
   .heading {
-    font-size: 30px;
+    font-size: 26px;
   }
 
   .quote {
-    font-size: 30px;
+    font-size: 26px;
   }
 
   .footnotes-list,

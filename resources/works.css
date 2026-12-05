@@ -287,36 +287,3 @@ section > :not(:has(img, video)),
   font-size: 15px;
 }
 }
-
-
-/* ---------- mobile ---------- */
-
-@media (max-width: 700px) {
-html { margin: 0; }
-
-  body {
-    margin: 15px;
-    margin-top: -5px;
-  }
-
-  body > :not(.mobile-message, #nav-bar, #background-video) { display: none; }
-
-  .mobile-message {
-    display: block;
-    line-height: 1.2;
-    color: var(--gold);
-    mix-blend-mode: color-dodge;
-  }
-
-  .mobile-message .heading {
-    font-family: var(--display);
-    font-size: min(90px, 14vw);
-  }
-
-  .mobile-message .message {
-    font-family: var(--display);
-    font-size: clamp(36px, 5vw, 50px);
-    color: var(--blue);
-  }
-
-}
