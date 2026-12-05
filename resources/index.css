@@ -1,198 +1,241 @@
+/* ==========================================================
+   countersense: introduction
+   ========================================================== */
+
 @font-face {
-    font-family: "Varianz Sans";
-    src: url("./VZWOVARIANZ-LowSansRegular.otf") format("opentype");
+  font-family: "Varianz Sans";
+  src: url("./VZWOVARIANZ-LowSansRegular.otf") format("opentype");
 }
 
 @font-face {
-    font-family: "Varianz Mix";
-    src: url("./VZWOVARIANZ-MidMixRegular.otf") format("opentype");
+  font-family: "Varianz Mix";
+  src: url("./VZWOVARIANZ-MidMixRegular.otf") format("opentype");
 }
+
+:root {
+  --blue: rgb(36, 54, 255);
+  --gold: #745d25;
+  --orange: #f04923;
+
+  --sans: "Varianz Sans", Arial, Helvetica, sans-serif;
+  --display: "Varianz Mix", Arial, Helvetica, sans-serif;
+
+  --body-size: 50px;   
+  --nav-font: 20px; 
+  --nav-space: calc(var(--nav-font) + 30px);
+}
+
+/* ---------- base ---------- */
 
 html {
-    font-size: 24px;
+  font-size: 18px;
+  margin: 20px;
+  padding-right: var(--nav-space);
+  scrollbar-width: none;
 }
 
-#background-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: -1000;
-    min-width: 100%;
-    min-height: 100%;
-}
-
-hr {
-    border-color: rgb(36, 54, 255);
+::-webkit-scrollbar {
+  width: 0;
 }
 
 body {
-    font-family: "Varianz Sans", Arial, sans-serif;
-    font-size: 2.5rem;
-    line-height: 1.25;
-    counter-reset: footnote-counter;
-    margin: auto;
-    margin-top: 1rem;
-    padding-left: 1rem;
-    padding-right:1rem;
-    height: auto;
-}
-
-
-.bold {
-    font-family: "Varianz Mix", sans-serif;
-    color: rgb(36, 54, 255);
-}
-
-.gap {
-    height: auto;
-    margin-bottom: 100px;
-}
-
-section, #credits {
-    mix-blend-mode: color-dodge;
-    color: #745d25;
-}
-
-.indented-text {
-    padding-left: 50px;
-}
-
-.quote {
-    color: rgb(36, 54, 255);
-    font-family: "Varianz Mix", sans-serif;
-    font-size: 2.5rem;
-    text-align: center;
-    width: 85%;
-    margin: auto;
-    position: relative;
-}
-
-.heading {
-    font-family: "Varianz Mix", sans-serif;
-    font-size: 65px;
-    line-height: 1;
-}
-
-#bib {
-    font-size: 30px;
-    margin-top: 50px;
-    margin-bottom: 50px;
-    color: rgb(36, 54, 255);
-    mix-blend-mode: color-dodge;
-}
-
-#credits {
-    font-size: 30px;
-    margin-top: 200px;
-    margin-bottom: 50px;
-    padding-top: 10px;
-}
-
-#index {
-    position: sticky;
-    top: 50vh;
-    transform: translate(0, -50%);
-}
-
-#current {
-    color: #745d25;
+  font-family: var(--sans);
+  font-size: var(--body-size);
+  line-height: 1.25;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  counter-reset: footnote-counter;
 }
 
 a {
-    color: rgb(36, 54, 255);
-    text-decoration: none;
-    transition: .25s ease;
+  color: var(--blue);
+  text-decoration: none;
+  transition: .25s ease;
 }
 
 a:hover {
-    color: #f04923;
-}
-
-img {
-    object-fit: contain;
-    position: relative;
-    width: 100%;
-    height: auto;
-}
-
-.caption {
-    font-size: 15px;
-    font-family: "Varianz Sans", sans-serif;
-    color: #745d25;
-    margin: auto;
-    text-align: center;
-    padding-top: 2rem;
+  color: var(--orange);
+  text-decoration: underline;
 }
 
 ul {
-    list-style: none;
+  list-style: none;
 }
 
-/* superscript */
+hr {
+  border-color: var(--blue);
+}
+
+img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1000;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+/* ---------- nav ---------- */
+
+#nav-bar {
+  position: fixed;
+  top: 20px;
+  bottom: 20px;
+  right: 10px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  writing-mode: vertical-rl; 
+  font-size: var(--nav-font);
+  line-height: 1;
+  mix-blend-mode: color-dodge;
+}
+
+#nav-bar a {
+  transition: ease-in-out .3s;
+}
+
+#nav-bar a:hover {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+#nav-bar a[aria-current="page"] {
+  font-weight: bold;
+  color: var(--gold);
+}
+
+#title {
+  font-family: var(--display);
+  color: var(--blue);
+}
+
+/* ---------- text ---------- */
+
+section,
+#credits {
+  color: var(--gold);
+  mix-blend-mode: color-dodge;
+}
+
+#bib {
+  font-size: 30px;
+  margin: 50px 0;
+  color: var(--blue);
+  mix-blend-mode: color-dodge;
+}
+
+#credits {
+  font-size: 30px;
+  margin: 200px 0 50px;
+  padding-top: 10px;
+}
+
+.gap {
+  margin-bottom: 0px;
+}
+
+.bold {
+  font-family: var(--display);
+}
+
+.heading {
+  font-family: var(--display);
+  font-size: 50px;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.quote {
+  position: relative;
+  width: 85%;
+  margin: auto;
+  font-family: var(--display);
+  font-size: 2.5rem;
+  text-align: center;
+  color: var(--gold);
+}
+
+.indented-text {
+  padding-left: 50px;
+}
+
+.caption {
+  margin: auto;
+  padding-top: 2rem;
+  font-size: 15px;
+  text-align: center;
+  color: var(--gold);
+}
+
+/* ---------- footnotes ---------- */
+
 .fn-ref {
   counter-increment: footnote-counter;
-  text-decoration: none;
-  font-size: 0.75em;
+  font-size: .75em;
   vertical-align: super;
   line-height: 0;
-  margin-left: 0.15em;
-    color: rgb(36, 54, 255);
+  margin-left: .15em;
 }
 
-.fn-ref:hover {
-    color: #f04923;
-}
-
-/* counter */
 .fn-ref::after {
   content: "[" counter(footnote-counter) "]";
 }
 
-/* back */
 .fn-back {
-  text-decoration: none;
-  margin-left: 0.5rem;
-    color: rgb(36, 54, 255);
-}
-
-.fn-back:hover {
-    color: #f04923;
+  margin-left: .5rem;
 }
 
 .footnotes-list {
-    margin-bottom: 0px;
+  margin-bottom: 0;
+  padding-left: 0;
+  font-size: 30px;
+}
+
+.footnotes-list li {
+  margin-top: 10px;
+  padding-top: 10px;
+  color: var(--blue);
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1000px) {
+  :root { --body-size: 30px; }
+
+  body {
+    width: 98%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .heading {
     font-size: 30px;
-    padding-left: 0;
-}
+  }
 
-li {
-    color: rgb(36, 54, 255);
-    padding-top: 10px;
-    margin-top: 10px;
-}
+  .quote {
+    font-size: 30px;
+  }
 
-@media screen and (max-width: 1000px) {
-    body {
-        width: 90%;
-        font-size: 30px;
-    }
+  .footnotes-list,
+  #bib,
+  #credits {
+    font-size: 20px;
+  }
 
-    .quote {
-        font-size: 20px;
-    }
-
-    .heading {
-        font-size: 37px;
-        line-height: 1.2;
-        font-family: "Varianz Mix", sans-serif;
-    }
-
-    .footnotes-list, #credits, #bib {
-        font-size: 20px;
-    }
-
-    #background-video {
-    top: 0;
+  #background-video {
     left: -300px;
+  }
+
+  #nav-bar {
+  font-size: 15px;
 }
 }

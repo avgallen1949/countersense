@@ -1,140 +1,135 @@
 <!doctype html>
-<html lang="en" class="">
+<html lang="en">
 
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>countersense bibliography</title>
-   <link rel="stylesheet" href="./resources/bibliography.css">
-   <link rel="icon" type="image/x-icon" href="./resources/favicon.png">
-  <meta property="og:image" content="https://www.countersense.world/resources/preview.png" />
-  <meta property="og:title" content="countersense" />
-  <meta property="og:description" content="countersense embodies a creative practice of counterhegemonic sense-making." />
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>countersense bibliography</title>
+
+  <link rel="stylesheet" href="./resources/bibliography.css">
+  <link rel="icon" type="image/x-icon" href="./resources/favicon.png">
+
+  <meta property="og:image" content="https://www.countersense.world/resources/preview.png">
+  <meta property="og:title" content="countersense">
+  <meta property="og:description" content="countersense embodies a creative practice of counterhegemonic sense-making.">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 </head>
 
 <body>
 
-<div id="main-structure">
-  <div id="filter"> 
-    <a filter="all" selected>All</a> 
-    <a filter="Sense">Sense</a> 
-    <a filter="Archives">Archives</a> 
-    <a filter="Pedagogy">Pedagogy</a> 
-    <a filter="Agency">Agency</a> 
-    <a filter="Practice">Practice</a> 
+  <nav id="nav-bar">
+    <a id="title">countersense</a>
+    <a href="./index.html">introduction</a>
+    <a href="./works.html">works</a>
+    <a href="./discourse.html">discourse</a>
+    <a href="" aria-current="page">bibliography</a>
+  </nav>
+
+  <div id="main-structure">
+    <div id="filter">
+      <a filter="all" selected>All</a>
+      <a filter="Sense">Sense</a>
+      <a filter="Archives">Archives</a>
+      <a filter="Pedagogy">Pedagogy</a>
+      <a filter="Agency">Agency</a>
+      <a filter="Practice">Practice</a>
+    </div>
+
+    <section id="left">
+      <div class="heading">bibliography</div>
+    </section>
+
+    <section id="entries"></section>
   </div>
-  <section id="left">
-    <div class="bold"><a href="./index.html">countersense</a></div>
-    <div class="heading">bibliography</div>
-  </section>
-   <section id="entries">
 
-   </section>
-  </div>
-<video id="background-video" src="./resources/yellow_1.mp4" autoplay loop muted playsinline></video>
+  <video id="background-video" src="./resources/yellow_1.mp4" autoplay loop muted playsinline></video>
 
+  <script>
+    var SPREADSHEET_ID = "1G5F0sqDnr1fuE6pITf8iazIiEAKVq3hmN0ZefQ81Dqc";
+    var TAB_NAME = "Sheet1";
 
-<script>
-  // FILTER 
-$("#filter").on("click", "a[filter]", function(e){
-    e.preventDefault(); 
-    
-    $("#filter a[filter]").removeAttr("selected");
-    
-    $(this).attr("selected", "");
-    
-    let to_filter = $(this).attr("filter");
-    console.log(to_filter);
-    
-    if(to_filter == "all"){
-        $("#entries section").show();
-        return;
-    }
-        $("#entries section").hide();
-    
-    $("#entries section[type='" + to_filter +"']").show();
-});
+    /* ---------- background video: start at a random point ---------- */
+    var video = document.getElementById("background-video");
 
+    video.addEventListener("loadedmetadata", function () {
+      var dur = video.duration;
+      if (dur && isFinite(dur)) {
+        video.currentTime = Math.random() * Math.max(0, dur - 5);
+      }
+    });
 
-</script>
-
-<script>
-var SPREADSHEET_ID = "1G5F0sqDnr1fuE6pITf8iazIiEAKVq3hmN0ZefQ81Dqc"; 
-var TAB_NAME = "Sheet1";
-
-
-$(document).ready(function () {
- $.getJSON("https://opensheet.elk.sh/" + SPREADSHEET_ID + "/" + TAB_NAME, function (data) {
-  
-   console.log(data);
-  
-    data.forEach(function (entry, index) {
-    
-     console.log(entry);
-    
-            $(`<section type='` + entry.Type + `'>
+    /* ---------- load entries from the spreadsheet ---------- */
+    $(function () {
+      $.getJSON("https://opensheet.elk.sh/" + SPREADSHEET_ID + "/" + TAB_NAME, function (data) {
+        data.forEach(function (entry) {
+          $(`<section type="${entry.Type}">
               <ul>
                 <li class="title-text">
-                <span class="author">` + entry.Author + `</span>  
-              <span class="medium">` + entry.Medium + `</span>  
-                <p class="hover-text">` + entry.Hover + `</p><br>
-                <a href="` + entry.Link + `" target="_blank" class="title-link">` + entry.Title + `</a>
-              </li>
+                  <span class="author">${entry.Author}</span>
+                  <span class="medium">${entry.Medium}</span>
+                  <p class="hover-text">${entry.Hover}</p><br>
+                  <a href="${entry.Link}" target="_blank" class="title-link">${entry.Title}</a>
+                </li>
               </ul>
-            </section>`)
-            .appendTo("#entries");
-   });
- }); 
-});
-</script>
+            </section>`).appendTo("#entries");
+        });
+      });
+    });
 
-<script>
-    const video = document.getElementById('background-video');
+    /* ---------- filter by type ---------- */
+    $("#filter").on("click", "a[filter]", function (e) {
+      e.preventDefault();
 
-    video.addEventListener('loadedmetadata', () => {
-    const dur = video.duration;
-    if (dur && isFinite(dur)) {
-    video.currentTime = Math.random() * Math.max(0, dur - 5);
-  }
-});
-</script>
+      $("#filter a[filter]").removeAttr("selected");
+      $(this).attr("selected", "");
 
-    <script>
-$("#entries").on("mousemove", ".title-link", function (e) {
-  var $card = $(this).siblings(".hover-text");
-  if (!$card.length) return;
+      var type = $(this).attr("filter");
 
-  var gap = 14;   // distance from cursor to card
-  var edge = 8;   // minimum distance from viewport edge
+      if (type === "all") {
+        $("#entries section").show();
+        return;
+      }
 
-  var w = $card.outerWidth();
-  var h = $card.outerHeight();
-  var vw = $(window).width();
-  var vh = $(window).height();
+      $("#entries section").hide();
+      $("#entries section[type='" + type + "']").show();
+    });
 
-  // Horizontal: prefer left of cursor, flip right if it won't fit.
-  var left = e.clientX - gap - w;
-  if (left < edge) left = e.clientX + gap;
+    /* ---------- hover card follows the cursor ---------- */
+    $("#entries").on("mouseenter", ".title-link", function () {
+      $(this).closest("li").find(".hover-text").addClass("is-visible");
+    });
 
-  // Vertical: prefer below cursor, flip above if it won't fit.
-  var top = e.clientY + gap;
-  if (top + h > vh - edge) top = e.clientY - gap - h;
+    $("#entries").on("mouseleave", ".title-link", function () {
+      $(this).closest("li").find(".hover-text").removeClass("is-visible");
+    });
 
-  // Clamp, in case neither side fits.
-  left = Math.max(edge, Math.min(left, vw - w - edge));
-  top = Math.max(edge, Math.min(top, vh - h - edge));
+    $("#entries").on("mousemove", ".title-link", function (e) {
+      var $card = $(this).siblings(".hover-text");
+      if (!$card.length) return;
 
-  $card.css({ left: left, top: top });
-});
+      var gap = 14;  // distance from cursor to card
+      var edge = 8;  // minimum distance from viewport edge
 
-$("#entries").on("mouseenter", ".title-link", function () {
-  $(this).closest("li").find(".hover-text").addClass("is-visible");
-});
+      var w = $card.outerWidth();
+      var h = $card.outerHeight();
+      var vw = $(window).width();
+      var vh = $(window).height();
 
-$("#entries").on("mouseleave", ".title-link", function () {
-  $(this).closest("li").find(".hover-text").removeClass("is-visible");
-});
+      // Horizontal: prefer left of cursor, flip right if it won't fit.
+      var left = e.clientX - gap - w;
+      if (left < edge) left = e.clientX + gap;
+
+      // Vertical: prefer below cursor, flip above if it won't fit.
+      var top = e.clientY + gap;
+      if (top + h > vh - edge) top = e.clientY - gap - h;
+
+      // Clamp, in case neither side fits.
+      left = Math.max(edge, Math.min(left, vw - w - edge));
+      top = Math.max(edge, Math.min(top, vh - h - edge));
+
+      $card.css({ left: left, top: top });
+    });
   </script>
 </body>
 </html>

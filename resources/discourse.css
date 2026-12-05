@@ -1,0 +1,132 @@
+/* ==========================================================
+   countersense: discourse (coming soon)
+   ========================================================== */
+
+@font-face {
+  font-family: "Varianz Sans";
+  src: url("./VZWOVARIANZ-LowSansRegular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Varianz Mix";
+  src: url("./VZWOVARIANZ-MidMixRegular.otf") format("opentype");
+}
+
+:root {
+  --blue: rgb(36, 54, 255);
+  --gold: #745d25;
+
+  --sans: "Varianz Sans", Arial, Helvetica, sans-serif;
+  --display: "Varianz Mix", Arial, Helvetica, sans-serif;
+
+  --heading-size: min(140px, 6vw);
+  --nav-font: 20px; 
+  --nav-space: calc(var(--nav-font) + 50px);
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+}
+
+body {
+  margin: 0;
+  padding: 20px var(--nav-space) 20px 20px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--sans);
+  line-height: 1;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+#background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1000;
+}
+
+/* ---------- nav ---------- */
+
+#nav-bar {
+  position: fixed;
+  top: 20px;
+  bottom: 20px;
+  right: 10px;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  writing-mode: vertical-rl;
+  font-size: var(--nav-font);
+  mix-blend-mode: color-dodge;
+}
+
+#nav-bar a {
+  transition: ease-in-out .3s;
+}
+
+#nav-bar a:hover {
+  color: var(--gold);
+}
+
+#nav-bar a[aria-current="page"] {
+  font-weight: bold;
+  color: var(--gold);
+}
+
+#title {
+  font-family: var(--display);
+}
+
+/* ---------- page content ---------- */
+
+main {
+  color: var(--gold);
+  mix-blend-mode: color-dodge;
+}
+
+.heading,
+.coming-soon {
+  margin: 0;
+  font-family: var(--display);
+}
+
+.heading {
+  font-size: var(--heading-size);
+  margin-top: -1rem;
+}
+
+.coming-soon {
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 50px);
+  color: var(--blue);
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1080px) {
+  :root { --heading-size: min(90px, 14vw); }
+
+#nav-bar {
+  font-size: 15px;
+}
+}
