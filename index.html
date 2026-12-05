@@ -14,6 +14,18 @@
 
 <body>
 
+<video id="background-video" src="./resources/yellow_1.mp4" autoplay loop muted playsinline></video>
+<script>
+    const video = document.getElementById('background-video');
+
+    video.addEventListener('loadedmetadata', () => {
+    const dur = video.duration;
+    if (dur && isFinite(dur)) {
+    video.currentTime = Math.random() * Math.max(0, dur - 5);
+  }
+});
+</script>
+
 <div id="intro" aria-hidden="true">
   <svg>
     <defs>
@@ -206,17 +218,7 @@
 <span class="bold"><a href="https://digitalcommons.risd.edu/masterstheses/1639/" target="blank">countersense</a></span> was presented in partial fullfilment of the requirements of the degree Master of Fine Arts in Graphic Design at the Rhode island School of Design (RISD), Providence, Rhode Island, 2026 by Avrie Allen, advised by Paul Soulellis and Anther Kiley. All contents of this website and thesis are licensed under the Creative Commons Attribution Non-Commercial Share Alike 4.0 International License. 
 <br><br>
 Site design, development, and writing by <a href="https://www.avrie.world" target="_blank">Avrie</a>, who is working on expanding <span class="bold">countersense</span> into a serial publication.</div>
-<video id="background-video" src="./resources/yellow_1.mp4" autoplay loop muted playsinline></video>
-<script>
-    const video = document.getElementById('background-video');
 
-    video.addEventListener('loadedmetadata', () => {
-    const dur = video.duration;
-    if (dur && isFinite(dur)) {
-    video.currentTime = Math.random() * Math.max(0, dur - 5);
-  }
-});
-</script>
 
 </body>
 </html>
