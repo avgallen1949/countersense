@@ -22,7 +22,6 @@
 
   --body-size: 50px;   
   --nav-font: 20px; 
-  --nav-space: calc(var(--nav-font) + 30px);
 }
 
 /* ---------- base ---------- */
@@ -30,8 +29,9 @@
 html {
   font-size: 18px;
   margin: 20px;
-  padding-right: var(--nav-space);
+  padding-right: 100px;
   scrollbar-width: none;
+  text-wrap: pretty;
 }
 
 ::-webkit-scrollbar {
@@ -42,7 +42,7 @@ body {
   font-family: var(--sans);
   font-size: var(--body-size);
   line-height: 1.25;
-  margin: 1rem auto 0;
+  margin: 0 auto 0;
   padding: 0 1rem;
   counter-reset: footnote-counter;
 }
@@ -209,7 +209,18 @@ section,
 /* ---------- tablet ---------- */
 
 @media (max-width: 1000px) {
+  #nav-bar {
+  font-size: 15px;
+  margin-bottom: 10%;
+}
+}
+
+@media (max-width: 800px) {
   :root { --body-size: 26px; }
+
+  html {
+  padding-right: 25px;
+}
 
   body {
     width: 98%;
@@ -234,8 +245,4 @@ section,
   #background-video {
     left: -300px;
   }
-
-  #nav-bar {
-  font-size: 15px;
-}
 }

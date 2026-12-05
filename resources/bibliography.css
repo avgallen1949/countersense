@@ -247,11 +247,20 @@ ul {
     justify-content: space-between;
     width: 90%;
   }
+
+    #nav-bar {
+  font-size: 15px;
+  margin-bottom: 5%;
+}
 }
 
 /* ---------- mobile ---------- */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  html {
+      padding-right: 25px; 
+  }
+  
   #entries {
     margin-bottom: 50px;
   }
