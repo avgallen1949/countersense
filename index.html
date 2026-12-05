@@ -9,9 +9,33 @@
   <meta property="og:image" content="https://www.countersense.world/resources/preview.png" />
   <meta property="og:title" content="countersense" />
   <meta property="og:description" content="countersense embodies a creative practice of counterhegemonic sense-making." />
+  <link rel="preload" href="./resources/VZWOVARIANZ-MidMixRegular.otf" as="font" type="font/otf" crossorigin>
 </head>
 
 <body>
+
+<div id="intro" aria-hidden="true">
+  <svg>
+    <defs>
+      <mask id="intro-mask">
+        <rect width="100%" height="100%" fill="white" />
+        <text x="50%" y="5.5%" text-anchor="middle" dominant-baseline="central">countersense</text>
+      </mask>
+    </defs>
+    <rect class="cover" width="100%" height="100%" mask="url(#intro-mask)" />
+  </svg>
+</div>
+
+<script>
+  const intro = document.getElementById("intro");
+  if (sessionStorage.getItem("introSeen")) {
+    intro.remove();
+  } else {
+    sessionStorage.setItem("introSeen", "1");
+    document.fonts.ready.then(() => intro.classList.add("play"));
+    intro.addEventListener("animationend", () => intro.remove());
+  }
+</script>
 
     <div id="top">
     <div id="nav-bar">
@@ -179,8 +203,9 @@
 
 
 <div id="credits">
-<span class="bold"><a href="https://digitalcommons.risd.edu/masterstheses/1639/" target="blank">countersense</a></span> is the MFA thesis of Avrie Allen exploring the creative, political potential of embodied sense-making. She is working on expanding <span class="bold">countersense</span> into a serial publication.
-    Site and writing by <a href="https://www.avrie.world" target="_blank">Avrie</a>.</div>
+<span class="bold"><a href="https://digitalcommons.risd.edu/masterstheses/1639/" target="blank">countersense</a></span> was presented in partial fullfilment of the requirements of the degree Master of Fine Arts in Graphic Design at the Rhode island School of Design (RISD), Providence, Rhode Island, 2026 by Avrie Allen, advised by Paul Soulellis and Anther Kiley. All contents of this website and thesis are licensed under the Creative Commons Attribution Non-Commercial Share Alike 4.0 International License. 
+<br><br>
+Site design, development, and writing by <a href="https://www.avrie.world" target="_blank">Avrie</a>, who is working on expanding <span class="bold">countersense</span> into a serial publication.</div>
 <video id="background-video" src="./resources/yellow_1.mp4" autoplay loop muted playsinline></video>
 <script>
     const video = document.getElementById('background-video');

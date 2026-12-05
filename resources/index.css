@@ -24,6 +24,7 @@
   --nav-font: 20px; 
 }
 
+
 /* ---------- base ---------- */
 
 html {
@@ -204,6 +205,49 @@ section,
   margin-top: 10px;
   padding-top: 10px;
   color: var(--blue);
+}
+
+/* ---------- animation ---------- */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+#intro svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#intro .cover {
+  fill: var(--blue);
+}
+
+#intro text {
+  font-family: "Varianz Mix", sans-serif;
+  font-size: 6vw;
+  fill: black; 
+  visibility: hidden; 
+}
+
+#intro.play text {
+  visibility: visible;
+}
+
+#intro.play {
+  animation: intro-out 1.2s ease 1.5s forwards; 
+}
+
+@keyframes intro-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro { display: none; }
 }
 
 /* ---------- tablet ---------- */
