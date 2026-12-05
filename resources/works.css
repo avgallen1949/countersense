@@ -114,7 +114,7 @@ a:hover {
   position: relative;
   font-family: var(--display);
   font-size: min(140px, 6vw);
-  margin: -2.5rem 0 1rem;
+  margin: -2.2rem 0 1rem;
   color: var(--orange);
 }
 
@@ -249,12 +249,6 @@ section > :not(:has(img, video)),
   padding-bottom: 3rem;
 }
 
-/* ---------- desktop-only ---------- */
-
-.mobile-message {
-  display: none;
-}
-
 /* ---------- fallbacks ---------- */
 
 @supports not (animation-timeline: view()) {
@@ -277,7 +271,7 @@ section > :not(:has(img, video)),
   :root { --nav-space: 6rem; }
   html { font-size: 18px; }
 
-  .divider-title { font-size: 5rem; margin-top: -2rem; }
+  .divider-title { font-size: 5rem; }
   .orange,
   .section-title { font-size: 2rem; }
   .intro-text,

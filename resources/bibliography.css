@@ -1,7 +1,3 @@
-/* ==========================================================
-   countersense: bibliography
-   ========================================================== */
-
 @font-face {
   font-family: "Varianz Sans";
   src: url("./VZWOVARIANZ-LowSansRegular.otf") format("opentype");
@@ -17,9 +13,9 @@
   --gold: #745d25;
 
   --filter-height: 2.5rem;
-  --heading-size: min(140px, 6vw);           /* "bibliography": 140px, smaller only if the window is too narrow */
-  --nav-font: 20px;        /* nav text grows and shrinks with window height */
-  --nav-space: calc(var(--nav-font) + 50px); /* space kept clear on the right for the nav */
+  --heading-size: min(140px, 6vw);
+  --nav-font: 20px;  
+  --nav-space: calc(var(--nav-font) + 50px); 
 }
 
 /* ---------- base ---------- */
@@ -31,7 +27,7 @@
 }
 
 html {
-  font-size: 24px;
+  font-size: 20px;
   width: 100vw;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -130,7 +126,7 @@ ul {
   height: 103vh;
   overflow-y: auto;
   padding: 20px 0 50px;
-  border-top: 1px solid var(--blue);
+  /* border-top: 1px solid var(--blue); */
 }
 
 .heading {
@@ -158,7 +154,7 @@ ul {
 .author,
 .medium {
   font-size: 15px;
-  line-height: 1;
+  line-height: 1.5;
   color: var(--blue);
 }
 

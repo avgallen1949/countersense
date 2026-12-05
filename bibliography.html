@@ -49,7 +49,6 @@
     var SPREADSHEET_ID = "1G5F0sqDnr1fuE6pITf8iazIiEAKVq3hmN0ZefQ81Dqc";
     var TAB_NAME = "Sheet1";
 
-    /* ---------- background video: start at a random point ---------- */
     var video = document.getElementById("background-video");
 
     video.addEventListener("loadedmetadata", function () {
@@ -59,16 +58,16 @@
       }
     });
 
-    /* ---------- load entries from the spreadsheet ---------- */
     $(function () {
       $.getJSON("https://opensheet.elk.sh/" + SPREADSHEET_ID + "/" + TAB_NAME, function (data) {
         data.forEach(function (entry) {
           $(`<section type="${entry.Type}">
               <ul>
                 <li class="title-text">
-                  <span class="author">${entry.Author}</span>
+                  <p class="hover-text">${entry.Hover}</p>
+                  <span class="author">${entry.Author},</span>
                   <span class="medium">${entry.Medium}</span>
-                  <p class="hover-text">${entry.Hover}</p><br>
+                  <br>
                   <a href="${entry.Link}" target="_blank" class="title-link">${entry.Title}</a>
                 </li>
               </ul>
@@ -77,7 +76,7 @@
       });
     });
 
-    /* ---------- filter by type ---------- */
+    /* ---------- filter ---------- */
     $("#filter").on("click", "a[filter]", function (e) {
       e.preventDefault();
 
@@ -95,7 +94,7 @@
       $("#entries section[type='" + type + "']").show();
     });
 
-    /* ---------- hover card follows the cursor ---------- */
+    /* ---------- following cursor ---------- */
     $("#entries").on("mouseenter", ".title-link", function () {
       $(this).closest("li").find(".hover-text").addClass("is-visible");
     });
@@ -108,23 +107,20 @@
       var $card = $(this).siblings(".hover-text");
       if (!$card.length) return;
 
-      var gap = 14;  // distance from cursor to card
-      var edge = 8;  // minimum distance from viewport edge
+      var gap = 14;
+      var edge = 8;
 
       var w = $card.outerWidth();
       var h = $card.outerHeight();
       var vw = $(window).width();
       var vh = $(window).height();
 
-      // Horizontal: prefer left of cursor, flip right if it won't fit.
       var left = e.clientX - gap - w;
       if (left < edge) left = e.clientX + gap;
 
-      // Vertical: prefer below cursor, flip above if it won't fit.
       var top = e.clientY + gap;
       if (top + h > vh - edge) top = e.clientY - gap - h;
 
-      // Clamp, in case neither side fits.
       left = Math.max(edge, Math.min(left, vw - w - edge));
       top = Math.max(edge, Math.min(top, vh - h - edge));
 
